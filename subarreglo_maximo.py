@@ -115,11 +115,43 @@ def run_experiments():
     plt.ylabel('Tiempo de Ejecución (segundos)')
     plt.legend()
     plt.grid(True)
-
-    plt.savefig('comparativa_tiempos.png')
     plt.show()
 
 
+def run_sorting_experiments():
+    sizes = [10, 50, 100, 500, 1000, 5000]
+    times_insertion = []
+    times_merge = []
+
+    print("\nIniciando experimentos de ordenamiento (Merge vs Insertion)...")
+    for n in sizes:
+        original_arr = [random.randint(-1000, 1000) for _ in range(n)]
+
+        arr_ins = original_arr.copy()
+        start = time.time()
+        insertion_sort(arr_ins)
+        times_insertion.append(time.time() - start)
+
+        arr_merge = original_arr.copy()
+        start = time.time()
+        merge_sort(arr_merge)
+        times_merge.append(time.time() - start)
+
+        print(f"Tamaño n={n} completado.")
+
+    plt.figure(figsize=(10, 6))
+    plt.plot(sizes, times_insertion, 'o-', label='Insertion Sort O(n²)', color='orange')
+    plt.plot(sizes, times_merge, 's-', label='Merge Sort O(n log n)', color='green')
+
+    plt.title('Comparación: Insertion Sort vs Merge Sort (Diana Echeverri - ITM)')
+    plt.xlabel('Tamaño del Arreglo (n)')
+    plt.ylabel('Tiempo de Ejecución (segundos)')
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+
+'''
 if __name__ == "__main__":
     arr_id = [1, 5, 5, 5, 6, 6, 1, 5, 2, 5]
     print(f"Arreglo 2 (ID): {arr_id}")
@@ -127,6 +159,8 @@ if __name__ == "__main__":
     print("-" * 30)
 
     run_experiments()
+    run_sorting_experiments()
+
 '''
 if __name__ == "__main__":
     arr_id = [1, -5, 5, -5, 6, -6, 1, -5, 2, -5]
@@ -135,4 +169,5 @@ if __name__ == "__main__":
     print("-" * 30)
 
     run_experiments()
-'''
+    run_sorting_experiments() 
+
